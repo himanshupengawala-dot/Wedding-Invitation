@@ -1,0 +1,1161 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Monil &amp; Khushi — Royal Wedding Invitation</title>
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,600&family=Great+Vibes&family=Montserrat:wght@400;500;600&family=Noto+Serif+Devanagari:wght@400;600&display=swap" rel="stylesheet">
+
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        burgundy: {
+                            950: '#24040C',
+                            900: '#3A0915',
+                            800: '#520D1E',
+                            700: '#781929',
+                        },
+                        ivory: {
+                            50: '#FFFDF9',
+                            100: '#FAF3E6',
+                            200: '#F2E6D2',
+                            300: '#E5D3B8',
+                        },
+                        gold: {
+                            300: '#F3D98B',
+                            400: '#E5B84B',
+                            500: '#D4AF37',
+                            600: '#B89228',
+                            700: '#8F6E18',
+                        }
+                    },
+                    fontFamily: {
+                        script: ['"Great Vibes"', 'cursive'],
+                        cinzel: ['"Cinzel"', 'serif'],
+                        body: ['"Cormorant Garamond"', 'serif'],
+                        sans: ['"Montserrat"', 'sans-serif'],
+                        devanagari: ['"Noto Serif Devanagari"', 'serif'],
+                    }
+                }
+            }
+        };
+    </script>
+
+    <style>
+        html, body {
+            min-height: 100vh;
+            overflow-x: hidden;
+            overflow-y: auto;
+            background-color: #24040C;
+            color: #24040C;
+        }
+
+        /* Rich Velvet Burgundy Background */
+        .velvet-burgundy {
+            background-color: #3A0915;
+            background-image:
+                repeating-linear-gradient(
+                    125deg,
+                    rgba(212, 175, 55, 0.05) 0px,
+                    rgba(212, 175, 55, 0.05) 1px,
+                    transparent 1px,
+                    transparent 15px
+                ),
+                radial-gradient(circle at 20% 15%, rgba(120, 25, 41, 0.55) 0%, transparent 50%),
+                radial-gradient(circle at 80% 85%, rgba(120, 25, 41, 0.50) 0%, transparent 55%),
+                linear-gradient(180deg, #3A0915 0%, #24040C 100%);
+        }
+
+        /* Ivory Cream Paper Card Background */
+        .ivory-paper {
+            background-color: #FAF3E6;
+            background-image:
+                radial-gradient(at 0% 0%, rgba(212, 175, 55, 0.09) 0px, transparent 50%),
+                radial-gradient(at 100% 100%, rgba(120, 25, 41, 0.06) 0px, transparent 50%);
+        }
+
+        /* Metallic Gold Foil Calligraphy Text with Safe Padding */
+        .gold-foil-text {
+            background: linear-gradient(135deg, #fff1b8 0%, #D4AF37 35%, #F3D98B 55%, #b89228 80%, #fff1b8 100%);
+            background-size: 200% auto;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: shine 6s linear infinite;
+            line-height: 1.45;
+            padding: 4px 12px;
+            display: inline-block;
+            overflow: visible;
+        }
+
+        .couple-script {
+            font-size: clamp(2.1rem, 8vw, 2.75rem);
+        }
+
+        .section-script {
+            font-size: clamp(1.65rem, 6vw, 2.15rem);
+        }
+
+        @keyframes shine {
+            to {
+                background-position: 200% center;
+            }
+        }
+
+        /* Embossed Gold Wax Seal Monogram */
+        .wax-seal {
+            background: radial-gradient(circle at 30% 30%, #f8e292 0%, #D4AF37 45%, #8f6e18 85%, #6b500e 100%);
+            box-shadow: 0 8px 18px rgba(0, 0, 0, 0.45), inset 0 2px 5px rgba(255, 255, 255, 0.55), inset 0 -3px 6px rgba(50, 32, 4, 0.6);
+            border: 2px solid rgba(255, 243, 196, 0.5);
+        }
+
+        .wax-seal-inner {
+            border: 1.5px dashed rgba(36, 4, 12, 0.55);
+        }
+
+        /* Envelope V-Fold Divider */
+        .envelope-divider {
+            clip-path: polygon(0 0, 50% 100%, 100% 0);
+        }
+
+        /* Welcome Overlay Smooth Transition */
+        #welcome-overlay {
+            transition: opacity 0.55s ease, transform 0.55s ease;
+        }
+        #welcome-overlay.closing {
+            opacity: 0;
+            transform: scale(1.03);
+            pointer-events: none;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 5px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #24040C;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #D4AF37;
+            border-radius: 3px;
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-gold-500 selection:text-burgundy-950">
+
+    <!-- =========================================================
+         0. ROYAL WELCOME ENVELOPE OVERLAY
+         ========================================================= -->
+    <div id="welcome-overlay" class="fixed inset-0 z-50 velvet-burgundy flex items-center justify-center p-4">
+        <div class="w-full max-w-[400px] border-2 border-gold-400/70 rounded-3xl p-2.5 bg-burgundy-950/85 shadow-2xl">
+            <div class="border border-gold-400/35 rounded-2xl px-5 py-9 text-center relative overflow-hidden">
+                <!-- Corner Flourishes -->
+                <svg class="absolute top-0 left-0 w-16 h-16 text-gold-400/40 pointer-events-none" viewBox="0 0 100 100" fill="none">
+                    <path d="M0 0 C40 5, 70 30, 95 0 M0 0 C5 40, 30 70, 0 95" stroke="currentColor" stroke-width="1.5"/>
+                </svg>
+                <svg class="absolute bottom-0 right-0 w-16 h-16 text-gold-400/40 pointer-events-none transform rotate-180" viewBox="0 0 100 100" fill="none">
+                    <path d="M0 0 C40 5, 70 30, 95 0 M0 0 C5 40, 30 70, 0 95" stroke="currentColor" stroke-width="1.5"/>
+                </svg>
+
+                <p class="font-cinzel text-gold-300 text-[11px] tracking-[0.2em] uppercase font-semibold mb-4">
+                    II Shree Ganeshay Namah II
+                </p>
+
+                <!-- Gold Wax Seal Monogram: M&K -->
+                <div class="my-4 flex justify-center">
+                    <div class="wax-seal w-20 h-20 rounded-full flex items-center justify-center">
+                        <div class="wax-seal-inner w-16 h-16 rounded-full flex items-center justify-center">
+                            <span class="font-cinzel font-bold text-base text-burgundy-950 tracking-tight">
+                                M&amp;K
+                            </span>
+                        </div>
+                    </div>
+                </div>
+
+                <span class="block font-sans text-[10px] uppercase tracking-[0.26em] text-gold-300/90 mt-3">
+                    Wedding Invitation
+                </span>
+
+                <h2 class="font-script gold-foil-text text-4xl sm:text-[42px] my-1">
+                    Monil &amp; Khushi
+                </h2>
+
+                <p class="font-cinzel text-xs text-ivory-200 tracking-widest mt-1 mb-7">
+                    Thursday, 28 January 2027
+                </p>
+
+                <button type="button" onclick="openRoyalInvitation()"
+                    class="w-full py-3.5 px-6 rounded-full bg-gradient-to-r from-gold-600 via-gold-300 to-gold-500 text-burgundy-950 font-cinzel font-bold text-xs tracking-[0.2em] uppercase shadow-xl hover:brightness-105 active:scale-95 transition flex items-center justify-center gap-2.5 cursor-pointer">
+                    <i class="fa-solid fa-envelope-open text-sm"></i>
+                    <span>OPEN INVITATION</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- =========================================================
+         FLOATING BOTTOM-RIGHT SINGLE MUSIC CONTROL
+         ========================================================= -->
+    <div class="fixed bottom-4 right-4 z-40">
+        <button id="music-toggle" type="button" onclick="toggleWeddingMusic()" aria-label="Play or Pause Wedding Music"
+            class="flex items-center gap-2 bg-burgundy-950/95 backdrop-blur-md border border-gold-500/75 rounded-full px-4 py-2.5 text-gold-300 shadow-2xl hover:bg-burgundy-800 transition active:scale-95 cursor-pointer">
+            <i id="music-icon" class="fa-solid fa-music text-xs"></i>
+            <span id="music-label" class="font-cinzel text-[11px] font-semibold tracking-wider">Play Music</span>
+        </button>
+    </div>
+
+    <!-- =========================================================
+         MAIN SCROLLABLE MOBILE-FIRST INVITATION CONTAINER
+         ========================================================= -->
+    <main class="w-full max-w-[460px] mx-auto bg-ivory-100 shadow-2xl relative border-x border-gold-500/40">
+
+        <!-- =========================================================
+             1. HERO & SHLOK SECTION
+             ========================================================= -->
+        <section class="velvet-burgundy text-ivory-100 px-4 pt-6 pb-12 text-center relative">
+
+            <!-- Subtle Royal Corner Flourishes -->
+            <svg class="absolute top-0 left-0 w-24 h-24 text-gold-400/35 pointer-events-none" viewBox="0 0 100 100" fill="none">
+                <path d="M0 0 C40 5, 70 30, 95 0 M0 0 C5 40, 30 70, 0 95" stroke="currentColor" stroke-width="1.2"/>
+                <circle cx="22" cy="22" r="10" stroke="currentColor" stroke-width="0.8" stroke-dasharray="2 2"/>
+            </svg>
+            <svg class="absolute top-0 right-0 w-24 h-24 text-gold-400/35 pointer-events-none transform scale-x-[-1]" viewBox="0 0 100 100" fill="none">
+                <path d="M0 0 C40 5, 70 30, 95 0 M0 0 C5 40, 30 70, 0 95" stroke="currentColor" stroke-width="1.2"/>
+                <circle cx="22" cy="22" r="10" stroke="currentColor" stroke-width="0.8" stroke-dasharray="2 2"/>
+            </svg>
+
+            <!-- Royal Arch Frame -->
+            <div class="border border-gold-500/50 rounded-t-[150px] rounded-b-3xl p-3 bg-burgundy-950/35">
+                <div class="border border-gold-400/25 rounded-t-[142px] rounded-b-2xl pt-6 pb-7 px-3">
+
+                    <!-- Sacred Invocation -->
+                    <p class="font-cinzel text-gold-300 text-[11px] tracking-[0.2em] uppercase font-semibold mb-2.5">
+                        II Shree Ganeshay Namah II
+                    </p>
+
+                    <!-- Ganesha Emblem -->
+                    <div class="w-11 h-11 mx-auto mb-2 rounded-full bg-gold-500/10 border border-gold-400/45 flex items-center justify-center">
+                        <svg class="w-6 h-6 text-gold-300" viewBox="0 0 64 64" fill="currentColor">
+                            <path d="M32 8c-4.5 0-8 3.2-8 7.2 0 2.5 1.4 4.7 3.5 5.9-3.8 1.5-6.5 5.2-6.5 9.6 0 4.3 2.6 8 6.4 9.5-.8 1.8-.9 4 .2 5.8 1.4 2.3 4.3 3.3 7.1 2.5 2.4-.7 4-2.8 4-5.1 0-1.6-.9-3-2.2-3.6-.8-.4-1.8.1-2 .9-.2.7.2 1.4.8 1.7.4.2.6.6.5 1-.2.8-1.1 1.4-2 1.3-1.4-.1-2.4-1.4-2.3-2.8.1-1.6 1.4-2.9 3.1-3.3 4.4-1.1 7.4-5.1 7.4-9.8 0-4.4-2.7-8.1-6.5-9.6 2.1-1.2 3.5-3.4 3.5-5.9C40 11.2 36.5 8 32 8zm0 4c2.2 0 4 1.5 4 3.3 0 1.8-1.8 3.3-4 3.3s-4-1.5-4-3.3c0-1.8 1.8-3.3 4-3.3z"/>
+                            <path d="M21 25c-3.5 0-6 2.5-6 5.5S17.5 36 21 36c1 0 1.8-.8 1.8-1.8s-.8-1.8-1.8-1.8c-1.4 0-2.4-1-2.4-2.2s1-2.2 2.4-2.2c1 0 1.8-.8 1.8-1.8S22 25 21 25zm22 0c-1 0-1.8.8-1.8 1.8s.8 1.8 1.8 1.8c1.4 0 2.4 1 2.4 2.2s-1 2.2-2.4 2.2c-1 0-1.8.8-1.8 1.8s.8 1.8 1.8 1.8c3.5 0 6-2.5 6-5.5S46.5 25 43 25z"/>
+                        </svg>
+                    </div>
+
+                    <!-- Sanskrit Shloka -->
+                    <p class="font-devanagari text-gold-300/95 text-[11px] leading-relaxed mb-4">
+                        वक्रतुण्ड महाकाय सूर्यकोटि समप्रभः ।<br>
+                        निर्विघ्नं कुरु मे देव सर्वकार्येषु सर्वदा ॥
+                    </p>
+
+                    <!-- Gold Wax Seal Monogram: MK -->
+                    <div class="my-3 flex justify-center">
+                        <div class="wax-seal w-16 h-16 rounded-full flex items-center justify-center">
+                            <div class="wax-seal-inner w-13 h-13 rounded-full flex items-center justify-center px-2">
+                                <span class="font-cinzel font-bold text-sm text-burgundy-950 tracking-wider">
+                                    MK
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Wedding Ceremony Header -->
+                    <h2 class="font-cinzel text-sm sm:text-base uppercase tracking-[0.24em] text-gold-300 font-bold mt-3 mb-2">
+                        WEDDING CEREMONY
+                    </h2>
+
+                    <!-- Introductory Blessing -->
+                    <p class="font-body text-[15px] text-ivory-200/95 leading-relaxed max-w-xs mx-auto mb-3">
+                        With divine blessings and joy in our hearts, We request the pleasure of your esteemed presence at the Wedding Ceremony of our beloved son
+                    </p>
+
+                    <!-- Groom -->
+                    <div class="my-1">
+                        <h1 class="font-script couple-script gold-foil-text">
+                            Monil
+                        </h1>
+                        <p class="font-body text-xs sm:text-sm text-ivory-200/90">
+                            (S/o. Mrs. Rashmika &amp; Mr. Vijaybhai Bhupendrabhai Chevli)
+                        </p>
+                    </div>
+
+                    <!-- With Divider -->
+                    <div class="flex items-center justify-center gap-3 my-1.5">
+                        <span class="h-[1px] w-10 bg-gradient-to-r from-transparent to-gold-400"></span>
+                        <span class="font-body italic text-gold-300 text-base">With</span>
+                        <span class="h-[1px] w-10 bg-gradient-to-l from-transparent to-gold-400"></span>
+                    </div>
+
+                    <!-- Bride -->
+                    <div class="my-1">
+                        <h1 class="font-script couple-script gold-foil-text">
+                            Khushi
+                        </h1>
+                        <p class="font-body text-xs sm:text-sm text-ivory-200/90">
+                            (D/o. Mrs. Jenisha &amp; Mr. Chetanbhai Umedram Gandhi)
+                        </p>
+                    </div>
+
+                    <!-- Wedding Date -->
+                    <div class="mt-5 mb-5">
+                        <div class="inline-block border-y border-gold-400/55 py-1.5 px-5">
+                            <p class="font-cinzel text-sm sm:text-base text-ivory-50 font-semibold tracking-wider">
+                                Thursday 28 January 2027
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Live Countdown Timer (Jan 28, 2027 19:30:00 IST) -->
+                    <div class="mt-2">
+                        <p class="font-sans text-[9px] uppercase tracking-[0.24em] text-gold-300 mb-2.5">
+                            Countdown to the Auspicious Day
+                        </p>
+                        <div class="grid grid-cols-4 gap-2 max-w-[310px] mx-auto">
+                            <div class="bg-burgundy-950/90 border border-gold-500/50 rounded-xl py-2 px-1">
+                                <span id="cd-days" class="block font-cinzel text-xl font-bold text-gold-300">00</span>
+                                <span class="font-sans text-[8px] uppercase tracking-widest text-ivory-300">Days</span>
+                            </div>
+                            <div class="bg-burgundy-950/90 border border-gold-500/50 rounded-xl py-2 px-1">
+                                <span id="cd-hours" class="block font-cinzel text-xl font-bold text-gold-300">00</span>
+                                <span class="font-sans text-[8px] uppercase tracking-widest text-ivory-300">Hours</span>
+                            </div>
+                            <div class="bg-burgundy-950/90 border border-gold-500/50 rounded-xl py-2 px-1">
+                                <span id="cd-mins" class="block font-cinzel text-xl font-bold text-gold-300">00</span>
+                                <span class="font-sans text-[8px] uppercase tracking-widest text-ivory-300">Mins</span>
+                            </div>
+                            <div class="bg-burgundy-950/90 border border-gold-500/50 rounded-xl py-2 px-1">
+                                <span id="cd-secs" class="block font-cinzel text-xl font-bold text-gold-400">00</span>
+                                <span class="font-sans text-[8px] uppercase tracking-widest text-ivory-300">Secs</span>
+                            </div>
+                        </div>
+
+                        <!-- Save to Calendar Button -->
+                        <div class="mt-4">
+                            <button type="button" onclick="downloadICS('wedding')"
+                                class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-gold-500/15 border border-gold-400/60 text-gold-300 font-cinzel text-[11px] font-semibold tracking-wider hover:bg-gold-500 hover:text-burgundy-950 transition cursor-pointer">
+                                <i class="fa-regular fa-calendar-plus"></i>
+                                <span>Save to Calendar (.ics)</span>
+                            </button>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- Decorative Burgundy Envelope V-Fold Transition -->
+        <div class="relative h-8 bg-ivory-100">
+            <div class="velvet-burgundy envelope-divider w-full h-8"></div>
+        </div>
+
+        <!-- =========================================================
+             2. WEDDING DAY EVENTS (THURSDAY 28 JANUARY 2027)
+             ========================================================= -->
+        <section class="ivory-paper px-4 py-9">
+            <div class="text-center mb-6">
+                <span class="font-sans text-[10px] uppercase tracking-[0.22em] text-gold-700 font-semibold block mb-1">
+                    Be Our Guest
+                </span>
+                <h2 class="font-script section-script text-burgundy-900 leading-[1.35] py-1 px-2">
+                    Wedding Events
+                </h2>
+                <p class="font-body italic text-base text-burgundy-800">
+                    Be our guest &mdash; We anticipate your attendance at our wedding
+                </p>
+                <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-burgundy-900 text-gold-300 font-cinzel text-[11px] font-semibold mt-2.5 shadow">
+                    <i class="fa-regular fa-calendar text-xs"></i>
+                    <span>Thursday 28 January 2027</span>
+                </div>
+            </div>
+
+            <!-- Events Timeline Cards -->
+            <div class="relative max-w-sm mx-auto pl-7 border-l-2 border-dashed border-gold-600/60 space-y-5 my-5">
+
+                <!-- Event 1: Varghodo -->
+                <div class="relative">
+                    <div class="absolute -left-[41px] top-1 w-8 h-8 rounded-full wax-seal flex items-center justify-center text-burgundy-950">
+                        <i class="fa-solid fa-horse text-xs"></i>
+                    </div>
+                    <div class="bg-white border border-gold-600/40 rounded-2xl p-4 shadow-sm">
+                        <div class="flex flex-wrap items-center justify-between gap-1.5 mb-2">
+                            <h3 class="font-cinzel text-base sm:text-lg text-burgundy-900 font-bold">:: Varghodo ::</h3>
+                            <span class="font-sans text-[10px] font-semibold px-2.5 py-0.5 rounded-full bg-burgundy-900 text-gold-300">
+                                7.30 p.m. onwards
+                            </span>
+                        </div>
+                        <div class="font-body text-[15px] text-burgundy-950 space-y-1.5 leading-snug">
+                            <p>
+                                <span class="font-sans text-gold-700 font-semibold uppercase text-[9px] tracking-wider block">From:</span>
+                                35 Amrapali Bunglows, Near Spring Valley, New Citi Light Road, Surat.
+                            </p>
+                            <p>
+                                <span class="font-sans text-gold-700 font-semibold uppercase text-[9px] tracking-wider block">To:</span>
+                                SMC Althan Party Plot, Near Soham Circle, Surat.
+                            </p>
+                        </div>
+                        <div class="mt-3 pt-2.5 border-t border-gold-600/20">
+                            <a href="https://www.google.com/maps/dir/?api=1&origin=35+Amrapali+Bunglows+New+City+Light+Road+Surat&destination=SMC+Althan+Party+Plot+Near+Soham+Circle+Surat"
+                               target="_blank" rel="noopener noreferrer"
+                               class="inline-flex items-center gap-1.5 font-cinzel text-[11px] font-bold text-burgundy-900 hover:text-gold-700 transition">
+                                <i class="fa-solid fa-route text-gold-600"></i>
+                                <span>View Varghodo Route on Google Maps</span>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Event 2: Hast Melap -->
+                <div class="relative">
+                    <div class="absolute -left-[41px] top-1 w-8 h-8 rounded-full wax-seal flex items-center justify-center text-burgundy-950">
+                        <i class="fa-solid fa-hands-praying text-xs"></i>
+                    </div>
+                    <div class="bg-white border border-gold-600/40 rounded-2xl p-4 shadow-sm">
+                        <div class="flex flex-wrap items-center justify-between gap-1.5">
+                            <h3 class="font-cinzel text-base sm:text-lg text-burgundy-900 font-bold">:: Hast Melap ::</h3>
+                            <span class="font-sans text-[10px] font-semibold px-2.5 py-0.5 rounded-full bg-burgundy-900 text-gold-300">
+                                8.30 p.m. Onwards
+                            </span>
+                        </div>
+                        <p class="font-body text-[15px] text-burgundy-800 mt-1">
+                            Sacred wedding vows amidst Vedic mantras &amp; blessings.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Event 3: Dinner -->
+                <div class="relative">
+                    <div class="absolute -left-[41px] top-1 w-8 h-8 rounded-full wax-seal flex items-center justify-center text-burgundy-950">
+                        <i class="fa-solid fa-utensils text-xs"></i>
+                    </div>
+                    <div class="bg-white border border-gold-600/40 rounded-2xl p-4 shadow-sm">
+                        <div class="flex flex-wrap items-center justify-between gap-1.5">
+                            <h3 class="font-cinzel text-base sm:text-lg text-burgundy-900 font-bold">:: Dinner ::</h3>
+                            <span class="font-sans text-[10px] font-semibold px-2.5 py-0.5 rounded-full bg-burgundy-900 text-gold-300">
+                                9.00 p.m. Onwards
+                            </span>
+                        </div>
+                        <p class="font-body text-[15px] text-burgundy-800 mt-1">
+                            Grand royal wedding feast with family &amp; friends.
+                        </p>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Wedding Venue Card -->
+            <div class="mt-8 bg-burgundy-900 text-ivory-100 rounded-2xl p-5 border-2 border-gold-500 shadow-lg text-center">
+                <div class="w-9 h-9 mx-auto -mt-9 mb-2 rounded-full wax-seal flex items-center justify-center text-burgundy-950">
+                    <i class="fa-solid fa-location-dot text-sm"></i>
+                </div>
+                <span class="font-cinzel text-[11px] uppercase tracking-[0.22em] text-gold-300 font-semibold">
+                    :: Wedding Venue ::
+                </span>
+                <h4 class="font-cinzel text-base font-bold text-ivory-50 mt-1 leading-snug">
+                    SMC Althan Party Plot, Near Soham Circle, Surat.
+                </h4>
+                <div class="mt-4">
+                    <a href="https://www.google.com/maps/search/?api=1&query=SMC+Althan+Party+Plot+Near+Soham+Circle+Surat"
+                       target="_blank" rel="noopener noreferrer"
+                       class="inline-flex items-center justify-center gap-2 py-2.5 px-5 rounded-xl bg-gold-500 text-burgundy-950 font-cinzel text-xs font-bold tracking-wider hover:bg-gold-400 transition shadow">
+                        <i class="fa-solid fa-map-location-dot"></i>
+                        <span>Open in Google Maps</span>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- =========================================================
+             3. RECEPTION SECTION
+             ========================================================= -->
+        <section class="velvet-burgundy text-ivory-100 px-4 py-10 text-center relative">
+
+            <!-- Monogram MK -->
+            <div class="flex items-center justify-center gap-3 mb-3">
+                <span class="h-[1px] flex-1 bg-gradient-to-r from-transparent to-gold-400/60"></span>
+                <div class="wax-seal w-13 h-13 rounded-full flex items-center justify-center">
+                    <div class="wax-seal-inner w-10 h-10 rounded-full flex items-center justify-center">
+                        <span class="font-cinzel font-bold text-xs text-burgundy-950">MK</span>
+                    </div>
+                </div>
+                <span class="h-[1px] flex-1 bg-gradient-to-l from-transparent to-gold-400/60"></span>
+            </div>
+
+            <span class="font-sans text-[10px] uppercase tracking-[0.25em] text-gold-300 block">
+                Grand Celebration
+            </span>
+            <h2 class="font-script section-script gold-foil-text">
+                Reception
+            </h2>
+
+            <p class="font-body text-base text-ivory-100/95 leading-relaxed max-w-sm mx-auto mt-1 mb-4">
+                <strong class="text-gold-300 font-semibold">Mrs. Rashmika &amp; Mr. Vijaybhai Bhupendrabhai Chevli</strong>
+                Solicit your blessings &amp; request your Gracious presence on the auspicious occasion of wedding reception of their son
+                <strong class="text-gold-300 font-semibold">Monil</strong> With <strong class="text-gold-300 font-semibold">Khushi</strong>
+            </p>
+
+            <!-- Reception Date & Time -->
+            <div class="mb-6">
+                <div class="inline-block px-4 py-2 rounded-full bg-burgundy-950/90 border border-gold-400/60 text-gold-300 font-cinzel text-[11px] sm:text-xs font-semibold tracking-wide">
+                    On Wednesday, 03rd February 2027 &nbsp;|&nbsp; 8.00 p.m. onwards
+                </div>
+            </div>
+
+            <!-- Reception Venue Card -->
+            <div class="bg-ivory-100 text-burgundy-950 rounded-2xl p-5 border-2 border-gold-500 shadow-lg">
+                <span class="font-cinzel text-[11px] uppercase tracking-[0.22em] text-gold-700 font-bold">
+                    :: Reception Venue ::
+                </span>
+                <h4 class="font-cinzel text-base font-bold text-burgundy-900 mt-1">
+                    "Garden" Singapuri Wadi, Salabatpura, Surat.
+                </h4>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 mt-4">
+                    <a href="https://www.google.com/maps/search/?api=1&query=Singapuri+Wadi+Salabatpura+Surat"
+                       target="_blank" rel="noopener noreferrer"
+                       class="flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-xl bg-burgundy-900 text-gold-300 font-cinzel text-[11px] font-semibold tracking-wider hover:bg-burgundy-800 transition shadow">
+                        <i class="fa-solid fa-map-location-dot"></i>
+                        <span>Open in Google Maps</span>
+                    </a>
+                    <button type="button" onclick="downloadICS('reception')"
+                       class="flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-xl border border-burgundy-900 text-burgundy-900 font-cinzel text-[11px] font-semibold tracking-wider hover:bg-burgundy-900/10 transition cursor-pointer">
+                        <i class="fa-regular fa-calendar-plus"></i>
+                        <span>Add Reception to Calendar</span>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- =========================================================
+             4. SWEET NOTE & 5. WITH BEST COMPLIMENTS FROM
+             ========================================================= -->
+        <section class="ivory-paper border-y border-gold-600/40 px-4 py-9 space-y-7">
+
+            <!-- Sweet Note Box -->
+            <div class="max-w-sm mx-auto relative bg-burgundy-900 text-ivory-100 rounded-2xl p-5 pt-6 border-2 border-gold-500 text-center shadow-md">
+                <div class="absolute -top-3.5 left-1/2 -translate-x-1/2 bg-ivory-100 text-burgundy-900 px-4 py-0.5 rounded-full border border-gold-600 font-cinzel text-[11px] font-bold tracking-widest">
+                    :: Sweet Note ::
+                </div>
+                <i class="fa-solid fa-heart text-gold-400 text-sm mb-1.5"></i>
+                <p class="font-body italic text-lg text-ivory-50 leading-relaxed">
+                    "From Your little fans - wishing my favorite Chachu and Chachi a lifetime of giggles and love !"
+                </p>
+                <p class="font-cinzel text-gold-300 text-xs font-bold mt-2.5 tracking-widest">
+                    &mdash; Krishva
+                </p>
+            </div>
+
+            <!-- Complete With Best Compliments From Family List -->
+            <div class="max-w-sm mx-auto bg-white border border-gold-600/45 rounded-2xl p-5 text-center shadow-sm">
+                <span class="font-cinzel text-xs tracking-[0.2em] uppercase font-bold text-burgundy-900 block mb-3.5">
+                    :: With Best Compliments From ::
+                </span>
+
+                <ul class="font-body text-[15px] text-burgundy-950 space-y-2 leading-snug">
+                    <li class="border-b border-gold-600/20 pb-1.5">Smt. Nandanben - Shri Bhupendrabhai Champaklal Chevli</li>
+                    <li class="border-b border-gold-600/20 pb-1.5">Smt. Rashmikaben - Shri Vijaybhai Bhupendrabhai Chevli</li>
+                    <li class="border-b border-gold-600/20 pb-1.5">Smt. Dharmishthaben - Shri Bhadreshbhai Bhupendrabhai Chevli</li>
+                    <li class="border-b border-gold-600/20 pb-1.5">Smt. Hinali - Shri Deep Vijaybhai Chevli</li>
+                    <li class="border-b border-gold-600/20 pb-1.5 font-semibold">Roshan Bhadreshbhai Chevli</li>
+                    <li class="font-semibold text-burgundy-900">Krishva Deep Chevli</li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- =========================================================
+             6. RSVP & BLESSINGS SECTION
+             ========================================================= -->
+        <section class="velvet-burgundy text-ivory-100 px-4 py-10 relative">
+            <div class="text-center mb-5">
+                <div class="wax-seal w-11 h-11 rounded-full flex items-center justify-center mx-auto mb-2">
+                    <div class="wax-seal-inner w-8 h-8 rounded-full flex items-center justify-center">
+                        <i class="fa-solid fa-envelope-open-text text-burgundy-950 text-xs"></i>
+                    </div>
+                </div>
+                <span class="font-sans text-[10px] uppercase tracking-[0.26em] text-gold-300 block">
+                    KINDLY RESPOND
+                </span>
+                <h2 class="font-cinzel text-xl font-bold tracking-wider text-gold-300 mt-1">
+                    RSVP &amp; Blessings
+                </h2>
+                <p class="font-body text-sm text-ivory-200/90 mt-0.5 max-w-xs mx-auto">
+                    Confirm your presence &amp; share your warm blessings for Monil &amp; Khushi.
+                </p>
+            </div>
+
+            <!-- RSVP Form -->
+            <form id="rsvp-form" onsubmit="handleRSVPSubmit(event)" class="space-y-4 bg-burgundy-950/75 border border-gold-500/45 rounded-2xl p-4 sm:p-5">
+
+                <!-- Guest Name * -->
+                <div>
+                    <label for="guest-name" class="block font-cinzel text-[11px] uppercase tracking-wider text-gold-300 mb-1.5">
+                        Guest Name *
+                    </label>
+                    <input type="text" id="guest-name" required placeholder="e.g. Mr. Rajeshbhai Patel & Family"
+                        class="w-full px-3.5 py-2.5 rounded-xl bg-burgundy-900/90 border border-gold-500/45 text-ivory-50 placeholder-ivory-300/45 font-body text-base focus:outline-none focus:border-gold-300">
+                </div>
+
+                <!-- Custom Tick Checkbox: Confirm Presence -->
+                <div>
+                    <label for="confirm-presence-check"
+                        class="flex items-center justify-between gap-3 p-3 rounded-xl bg-ivory-100/10 border border-gold-400/70 cursor-pointer select-none transition hover:border-gold-300">
+                        <div class="flex items-center gap-3">
+                            <input type="checkbox" id="confirm-presence-check" checked onchange="togglePresenceCheckbox()" class="sr-only">
+                            <div id="custom-tick-box" class="w-6 h-6 rounded-md bg-gradient-to-br from-gold-300 to-gold-500 text-burgundy-950 flex items-center justify-center shadow">
+                                <i id="custom-tick-icon" class="fa-solid fa-check text-xs font-bold"></i>
+                            </div>
+                            <div>
+                                <span class="block font-cinzel text-xs font-bold text-gold-300 tracking-wide">
+                                    Confirm Presence
+                                </span>
+                                <span id="presence-subtext" class="block font-body text-xs text-ivory-200/90">
+                                    Joyfully attending the celebrations
+                                </span>
+                            </div>
+                        </div>
+                        <span id="presence-badge" class="font-sans text-[9px] uppercase tracking-widest px-2 py-0.5 rounded-full bg-gold-500/25 text-gold-300 border border-gold-400/45">
+                            Confirmed
+                        </span>
+                    </label>
+                </div>
+
+                <!-- Blessings / Message -->
+                <div>
+                    <label for="guest-wish" class="block font-cinzel text-[11px] uppercase tracking-wider text-gold-300 mb-1.5">
+                        Blessings / Message
+                    </label>
+                    <textarea id="guest-wish" rows="2" placeholder="Wishing Monil & Khushi a lifetime of love and happiness..."
+                        class="w-full px-3.5 py-2.5 rounded-xl bg-burgundy-900/90 border border-gold-500/45 text-ivory-50 placeholder-ivory-300/45 font-body text-base focus:outline-none focus:border-gold-300"></textarea>
+                </div>
+
+                <!-- Send RSVP via WhatsApp Button & Contact Number -->
+                <div class="pt-1 space-y-2.5">
+                    <button type="button" onclick="sendWhatsAppRSVP()"
+                        class="w-full py-3 px-4 rounded-xl bg-[#1e6e43] hover:bg-[#248250] text-white border border-gold-400/50 font-cinzel font-bold text-xs tracking-wider uppercase shadow-lg active:scale-[0.99] transition flex items-center justify-center gap-2 cursor-pointer">
+                        <i class="fa-brands fa-whatsapp text-base"></i>
+                        <span>SEND RSVP VIA WHATSAPP</span>
+                    </button>
+
+                    <p class="text-center font-sans text-[11px] tracking-wider text-gold-300/90 pt-1">
+                        RSVP Contact:
+                        <button type="button" onclick="handlePhoneAction('+919624203242', '+91 96242 03242')"
+                            class="text-gold-300 font-semibold underline decoration-gold-500/50 underline-offset-2 hover:text-ivory-50 transition cursor-pointer bg-transparent border-0 p-0">
+                            +91 96242 03242
+                        </button>
+                    </p>
+                </div>
+            </form>
+
+            <!-- Instant Confirmation Message Box -->
+            <div id="rsvp-confirmation" class="hidden mt-4 bg-ivory-100 text-burgundy-950 rounded-2xl p-4 border-2 border-gold-400 text-center shadow-lg">
+                <div class="w-9 h-9 rounded-full bg-burgundy-900 text-gold-400 flex items-center justify-center mx-auto mb-1.5">
+                    <i class="fa-solid fa-heart text-xs"></i>
+                </div>
+                <h4 class="font-cinzel font-bold text-base text-burgundy-900">Thank You for Your Blessings!</h4>
+                <p id="rsvp-summary-text" class="font-body text-sm text-burgundy-800 mt-1"></p>
+                <button type="button" onclick="resetRSVP()" class="mt-2.5 font-sans text-[11px] underline text-gold-700 hover:text-burgundy-900 cursor-pointer">
+                    Edit Response
+                </button>
+            </div>
+        </section>
+
+        <!-- =========================================================
+             7. FOOTER CREDIT BLOCK
+             ========================================================= -->
+        <footer class="bg-[#121212] border-t border-gold-500/35 py-8 px-5 text-center">
+            <p class="font-cinzel text-lg font-semibold tracking-wider text-gold-400">
+                Invitation Studio
+            </p>
+
+            <!-- Thin Gold Horizontal Divider Line -->
+            <div class="w-full h-[1px] bg-gold-500/45 my-4"></div>
+
+            <p class="font-sans text-[10px] tracking-[0.2em] uppercase text-gold-400/85 leading-relaxed">
+                CRAFTING MEMORIES, INVITATION AT A TIME
+            </p>
+            <p class="font-sans text-[11px] tracking-wider text-gold-300/90 mt-2">
+                <a href="tel:+919898494814" onclick="copyToClipboardSafe('9898494814')"
+                   class="hover:text-ivory-50 transition underline decoration-gold-500/40 underline-offset-2 text-gold-300/90">
+                    Mo. : 9898494814
+                </a>
+            </p>
+        </footer>
+
+    </main>
+
+    <!-- Non-Intrusive Toast Notification -->
+    <div id="toast-box" class="fixed top-4 left-1/2 -translate-x-1/2 z-50 hidden max-w-[90vw] px-4 py-2 rounded-full bg-burgundy-950/95 border border-gold-400 text-gold-300 font-sans text-xs tracking-wide shadow-2xl text-center">
+        <span id="toast-message"></span>
+    </div>
+
+    <!-- =========================================================
+         JAVASCRIPT: ENVELOPE, COUNTDOWN, CALENDAR, WHATSAPP & AUDIO
+         ========================================================= -->
+    <script>
+        // Safe Toast Helper
+        let toastTimer = null;
+        function showToast(msg) {
+            try {
+                const box = document.getElementById("toast-box");
+                const txt = document.getElementById("toast-message");
+                if (!box || !txt) return;
+                txt.textContent = msg;
+                box.classList.remove("hidden");
+                if (toastTimer) clearTimeout(toastTimer);
+                toastTimer = setTimeout(function () {
+                    box.classList.add("hidden");
+                }, 3200);
+            } catch (e) {
+                console.warn("Toast notice:", e);
+            }
+        }
+
+        // Safe Clipboard Copy Helper
+        function copyToClipboardSafe(text) {
+            try {
+                const el = document.createElement("textarea");
+                el.value = text;
+                el.style.position = "fixed";
+                el.style.opacity = "0";
+                document.body.appendChild(el);
+                el.select();
+                document.execCommand("copy");
+                document.body.removeChild(el);
+                showToast("Copied: " + text);
+                return true;
+            } catch (e) {
+                return false;
+            }
+        }
+
+        // Safe Phone Action
+        function handlePhoneAction(rawPhone, displayPhone) {
+            copyToClipboardSafe(displayPhone);
+            try {
+                const link = document.createElement("a");
+                link.href = "tel:" + rawPhone;
+                link.target = "_blank";
+                link.rel = "noopener noreferrer";
+                document.body.appendChild(link);
+                link.click();
+                document.body.removeChild(link);
+            } catch (e) {
+                // Safe fallback if iframe blocks tel:
+            }
+        }
+
+        // 1. LIVE COUNTDOWN TO JANUARY 28, 2027 19:30:00 IST
+        const weddingTargetTime = new Date("2027-01-28T19:30:00+05:30").getTime();
+
+        function updateCountdown() {
+            try {
+                const now = Date.now();
+                const diff = weddingTargetTime - now;
+
+                const daysEl = document.getElementById("cd-days");
+                const hoursEl = document.getElementById("cd-hours");
+                const minsEl = document.getElementById("cd-mins");
+                const secsEl = document.getElementById("cd-secs");
+
+                if (!daysEl || !hoursEl || !minsEl || !secsEl) return;
+
+                if (diff <= 0) {
+                    daysEl.textContent = "00";
+                    hoursEl.textContent = "00";
+                    minsEl.textContent = "00";
+                    secsEl.textContent = "00";
+                    return;
+                }
+
+                const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+                const hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+                const minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+                const seconds = Math.floor((diff % (1000 * 60)) / 1000);
+
+                daysEl.textContent = String(days).padStart(2, "0");
+                hoursEl.textContent = String(hours).padStart(2, "0");
+                minsEl.textContent = String(minutes).padStart(2, "0");
+                secsEl.textContent = String(seconds).padStart(2, "0");
+            } catch (e) {
+                console.warn("Countdown error:", e);
+            }
+        }
+        updateCountdown();
+        setInterval(updateCountdown, 1000);
+
+        // 2. .ICS CALENDAR DOWNLOAD WITH FALLBACK TOAST
+        function downloadICS(eventType) {
+            try {
+                let title, start, end, location, description, filename;
+
+                if (eventType === "wedding") {
+                    title = "Monil & Khushi - Wedding Ceremony";
+                    start = "20270128T193000";
+                    end = "20270128T233000";
+                    location = "SMC Althan Party Plot, Near Soham Circle, Surat";
+                    description = "Varghodo: 7.30 p.m. | Hast Melap: 8.30 p.m. | Dinner: 9.00 p.m.";
+                    filename = "Monil_Khushi_Wedding.ics";
+                } else {
+                    title = "Monil & Khushi - Wedding Reception";
+                    start = "20270203T200000";
+                    end = "20270203T230000";
+                    location = "Garden Singapuri Wadi, Salabatpura, Surat";
+                    description = "Wedding Reception of Monil & Khushi (8.00 p.m. onwards).";
+                    filename = "Monil_Khushi_Reception.ics";
+                }
+
+                const icsLines = [
+                    "BEGIN:VCALENDAR",
+                    "VERSION:2.0",
+                    "PRODID:-//Invitation Studio//Wedding//EN",
+                    "BEGIN:VEVENT",
+                    "DTSTART:" + start,
+                    "DTEND:" + end,
+                    "SUMMARY:" + title,
+                    "LOCATION:" + location,
+                    "DESCRIPTION:" + description,
+                    "END:VEVENT",
+                    "END:VCALENDAR"
+                ];
+
+                const blob = new Blob([icsLines.join("\r\n")], { type: "text/calendar;charset=utf-8" });
+                const url = URL.createObjectURL(blob);
+                const link = document.createElement("a");
+                link.href = url;
+                link.setAttribute("download", filename);
+                link.target = "_blank";
+                link.rel = "noopener noreferrer";
+                document.body.appendChild(link);
+                link.click();
+                document.body.removeChild(link);
+                setTimeout(function () {
+                    URL.revokeObjectURL(url);
+                }, 1000);
+                showToast("Calendar invite downloaded!");
+            } catch (err) {
+                showToast("Save Date: 28 Jan & 03 Feb 2027");
+            }
+        }
+
+        // 3. INTERACTIVE CONFIRM PRESENCE CHECKBOX & WHATSAPP RSVP
+        function togglePresenceCheckbox() {
+            try {
+                const checkbox = document.getElementById("confirm-presence-check");
+                const tickBox = document.getElementById("custom-tick-box");
+                const tickIcon = document.getElementById("custom-tick-icon");
+                const badge = document.getElementById("presence-badge");
+                const subtext = document.getElementById("presence-subtext");
+
+                if (checkbox.checked) {
+                    tickBox.className = "w-6 h-6 rounded-md bg-gradient-to-br from-gold-300 to-gold-500 text-burgundy-950 flex items-center justify-center shadow";
+                    tickIcon.classList.remove("opacity-0");
+                    badge.textContent = "Confirmed";
+                    badge.className = "font-sans text-[9px] uppercase tracking-widest px-2 py-0.5 rounded-full bg-gold-500/25 text-gold-300 border border-gold-400/45";
+                    subtext.textContent = "Joyfully attending the celebrations";
+                } else {
+                    tickBox.className = "w-6 h-6 rounded-md bg-burgundy-950 border border-gold-500/50 text-transparent flex items-center justify-center";
+                    tickIcon.classList.add("opacity-0");
+                    badge.textContent = "Unchecked";
+                    badge.className = "font-sans text-[9px] uppercase tracking-widest px-2 py-0.5 rounded-full bg-burgundy-950/60 text-ivory-300/60 border border-gold-500/25";
+                    subtext.textContent = "Tap box to confirm your presence";
+                }
+            } catch (e) {
+                console.warn("Checkbox toggle error:", e);
+            }
+        }
+
+        function handleRSVPSubmit(e) {
+            if (e) e.preventDefault();
+            sendWhatsAppRSVP();
+        }
+
+        function resetRSVP() {
+            document.getElementById("rsvp-confirmation").classList.add("hidden");
+            document.getElementById("rsvp-form").classList.remove("hidden");
+        }
+
+        function sendWhatsAppRSVP() {
+            try {
+                const nameInput = document.getElementById("guest-name");
+                const name = nameInput.value.trim();
+
+                if (!name) {
+                    nameInput.focus();
+                    showToast("Please enter your Guest Name first");
+                    return;
+                }
+
+                const isConfirmed = document.getElementById("confirm-presence-check").checked;
+                const statusText = isConfirmed ? "Presence Confirmed ✅" : "Sending Warm Wishes 💐";
+                const wish = document.getElementById("guest-wish").value.trim();
+
+                let message = "|| Shree Ganeshay Namah ||\n\n";
+                message += "*Wedding & Reception RSVP — Monil & Khushi*\n";
+                message += "• *Guest Name:* " + name + "\n";
+                message += "• *Status:* " + statusText + "\n";
+                if (wish) {
+                    message += "• *Blessings:* " + wish + "\n";
+                }
+                message += "\nWith warm regards!";
+
+                copyToClipboardSafe(message);
+
+                const summaryEl = document.getElementById("rsvp-summary-text");
+                if (summaryEl) {
+                    summaryEl.textContent = name + " — " + (isConfirmed ? "Presence Confirmed" : "Warm Wishes Recorded");
+                }
+                document.getElementById("rsvp-form").classList.add("hidden");
+                document.getElementById("rsvp-confirmation").classList.remove("hidden");
+
+                const waUrl = "https://wa.me/919624203242?text=" + encodeURIComponent(message);
+                const waLink = document.createElement("a");
+                waLink.href = waUrl;
+                waLink.target = "_blank";
+                waLink.rel = "noopener noreferrer";
+                document.body.appendChild(waLink);
+                waLink.click();
+                document.body.removeChild(waLink);
+            } catch (err) {
+                showToast("Opening WhatsApp for +91 96242 03242");
+            }
+        }
+
+        // 4. BUILT-IN WEB AUDIO API ROMANTIC INDIAN WEDDING INSTRUMENTAL
+        let audioCtx = null;
+        let masterGain = null;
+        let delayNode = null;
+        let feedbackGain = null;
+        let melodyTimer = null;
+        let isMusicPlaying = false;
+        let userManuallyPaused = false;
+        let stepIndex = 0;
+
+        const melodySequence = [
+            { freq: 293.66, dur: 0.75, chord: [146.83, 220.00, 293.66] },
+            { freq: 329.63, dur: 0.65 },
+            { freq: 369.99, dur: 0.85 },
+            { freq: 440.00, dur: 0.95, chord: [185.00, 220.00, 293.66] },
+            { freq: 493.88, dur: 0.70 },
+            { freq: 587.33, dur: 1.25 },
+            { freq: 0,      dur: 0.45 },
+
+            { freq: 587.33, dur: 0.65, chord: [196.00, 246.94, 293.66] },
+            { freq: 493.88, dur: 0.65 },
+            { freq: 440.00, dur: 0.85 },
+            { freq: 369.99, dur: 0.75, chord: [220.00, 277.18, 329.63] },
+            { freq: 329.63, dur: 0.70 },
+            { freq: 293.66, dur: 1.30 },
+            { freq: 0,      dur: 0.50 },
+
+            { freq: 369.99, dur: 0.65, chord: [146.83, 220.00, 369.99] },
+            { freq: 440.00, dur: 0.65 },
+            { freq: 493.88, dur: 0.75 },
+            { freq: 587.33, dur: 0.80, chord: [196.00, 246.94, 369.99] },
+            { freq: 659.25, dur: 0.90 },
+            { freq: 587.33, dur: 0.75 },
+            { freq: 493.88, dur: 0.75 },
+            { freq: 440.00, dur: 1.25 },
+            { freq: 0,      dur: 0.45 },
+
+            { freq: 440.00, dur: 0.70, chord: [220.00, 293.66, 369.99] },
+            { freq: 493.88, dur: 0.65 },
+            { freq: 440.00, dur: 0.75 },
+            { freq: 369.99, dur: 0.75 },
+            { freq: 329.63, dur: 0.80, chord: [146.83, 220.00, 293.66] },
+            { freq: 293.66, dur: 1.65 },
+            { freq: 0,      dur: 0.65 }
+        ];
+
+        function setMusicUI(playing) {
+            const btnIcon = document.getElementById("music-icon");
+            const btnLabel = document.getElementById("music-label");
+            if (!btnIcon || !btnLabel) return;
+
+            if (playing) {
+                btnIcon.className = "fa-solid fa-pause text-xs animate-pulse";
+                btnLabel.textContent = "Pause Music";
+            } else {
+                btnIcon.className = "fa-solid fa-music text-xs";
+                btnLabel.textContent = "Play Music";
+            }
+        }
+
+        function initWebAudioEngine() {
+            if (!audioCtx) {
+                const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+                if (!AudioContextClass) return false;
+                audioCtx = new AudioContextClass();
+
+                masterGain = audioCtx.createGain();
+                masterGain.gain.setValueAtTime(0.32, audioCtx.currentTime);
+                masterGain.connect(audioCtx.destination);
+
+                delayNode = audioCtx.createDelay(1.0);
+                delayNode.delayTime.setValueAtTime(0.34, audioCtx.currentTime);
+
+                feedbackGain = audioCtx.createGain();
+                feedbackGain.gain.setValueAtTime(0.28, audioCtx.currentTime);
+
+                const delayFilter = audioCtx.createBiquadFilter();
+                delayFilter.type = "lowpass";
+                delayFilter.frequency.setValueAtTime(1600, audioCtx.currentTime);
+
+                delayNode.connect(delayFilter);
+                delayFilter.connect(feedbackGain);
+                feedbackGain.connect(delayNode);
+                delayFilter.connect(masterGain);
+            }
+            return true;
+        }
+
+        function playSantoorPluck(freq, duration) {
+            if (!audioCtx || !masterGain || freq <= 0) return;
+            const now = audioCtx.currentTime;
+
+            const osc1 = audioCtx.createOscillator();
+            const osc2 = audioCtx.createOscillator();
+            const noteGain = audioCtx.createGain();
+            const filter = audioCtx.createBiquadFilter();
+
+            osc1.type = "sine";
+            osc1.frequency.setValueAtTime(freq, now);
+
+            osc2.type = "triangle";
+            osc2.frequency.setValueAtTime(freq * 2, now);
+
+            const osc2Gain = audioCtx.createGain();
+            osc2Gain.gain.setValueAtTime(0.14, now);
+            osc2Gain.gain.exponentialRampToValueAtTime(0.001, now + Math.min(duration * 0.6, 0.5));
+
+            filter.type = "lowpass";
+            filter.frequency.setValueAtTime(2200, now);
+            filter.frequency.exponentialRampToValueAtTime(650, now + duration + 0.6);
+
+            noteGain.gain.setValueAtTime(0.0001, now);
+            noteGain.gain.linearRampToValueAtTime(0.26, now + 0.025);
+            noteGain.gain.exponentialRampToValueAtTime(0.0008, now + duration + 0.85);
+
+            osc1.connect(filter);
+            osc2.connect(osc2Gain);
+            osc2Gain.connect(filter);
+
+            filter.connect(noteGain);
+            noteGain.connect(masterGain);
+            if (delayNode) noteGain.connect(delayNode);
+
+            osc1.start(now);
+            osc2.start(now);
+            osc1.stop(now + duration + 0.9);
+            osc2.stop(now + duration + 0.9);
+        }
+
+        function playWarmPadChord(freqs, duration) {
+            if (!audioCtx || !masterGain || !freqs || !freqs.length) return;
+            const now = audioCtx.currentTime;
+
+            freqs.forEach(function (f) {
+                const osc = audioCtx.createOscillator();
+                const padGain = audioCtx.createGain();
+                const lp = audioCtx.createBiquadFilter();
+
+                osc.type = "sine";
+                osc.frequency.setValueAtTime(f, now);
+
+                lp.type = "lowpass";
+                lp.frequency.setValueAtTime(600, now);
+
+                padGain.gain.setValueAtTime(0.0001, now);
+                padGain.gain.linearRampToValueAtTime(0.065, now + 0.65);
+                padGain.gain.setValueAtTime(0.065, now + Math.max(0.7, duration - 0.7));
+                padGain.gain.exponentialRampToValueAtTime(0.0005, now + duration + 0.8);
+
+                osc.connect(lp);
+                lp.connect(padGain);
+                padGain.connect(masterGain);
+
+                osc.start(now);
+                osc.stop(now + duration + 0.9);
+            });
+        }
+
+        function scheduleNextNote() {
+            if (!isMusicPlaying) return;
+            const note = melodySequence[stepIndex % melodySequence.length];
+            stepIndex++;
+
+            if (note.chord) {
+                playWarmPadChord(note.chord, note.dur * 3.4);
+            }
+            if (note.freq > 0) {
+                playSantoorPluck(note.freq, note.dur);
+            }
+
+            melodyTimer = setTimeout(scheduleNextNote, note.dur * 1000);
+        }
+
+        function startWeddingMusic() {
+            try {
+                if (!initWebAudioEngine()) return;
+                if (audioCtx.state === "suspended") {
+                    audioCtx.resume();
+                }
+                if (isMusicPlaying) return;
+
+                isMusicPlaying = true;
+                userManuallyPaused = false;
+                setMusicUI(true);
+                scheduleNextNote();
+            } catch (e) {
+                console.warn("Audio start notice:", e);
+            }
+        }
+
+        function stopWeddingMusic() {
+            try {
+                isMusicPlaying = false;
+                userManuallyPaused = true;
+                if (melodyTimer) {
+                    clearTimeout(melodyTimer);
+                    melodyTimer = null;
+                }
+                setMusicUI(false);
+            } catch (e) {
+                console.warn("Audio pause notice:", e);
+            }
+        }
+
+        // Open Royal Invitation Overlay & Start Music
+        function openRoyalInvitation() {
+            try {
+                const overlay = document.getElementById("welcome-overlay");
+                if (overlay) {
+                    overlay.classList.add("closing");
+                    setTimeout(function () {
+                        overlay.style.display = "none";
+                    }, 560);
+                }
+                startWeddingMusic();
+            } catch (e) {
+                console.warn("Envelope open notice:", e);
+            }
+        }
+
+        function toggleWeddingMusic() {
+            if (!isMusicPlaying) {
+                startWeddingMusic();
+            } else {
+                stopWeddingMusic();
+            }
+        }
+    </script>
+</body>
+</html>
